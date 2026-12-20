@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+      - name: Demo analyze normal traffic (expected exit code 0)
+        run: python -m flowwatch analyze examples/normal.log --format text
+      - name: Demo analyze port scan (expected exit code 1)
+        run: |
+          set +e
+          python -m flowwatch analyze examples/portscan.log --format text
+          code=$?
+          test "$code" -eq 1
+      - name: Demo analyze beacon and exfiltration as JSON (expected exit code 1)
+        run: |
+          set +e
+          python -m flowwatch analyze examples/beacon-exfil.log --format json -o "${RUNNER_TEMP}/flowwatch.json"
+          code=$?
+          test "$code" -eq 1
+          test -s "${RUNNER_TEMP}/flowwatch.json"
+      - name: Demo rules command
+        run: python -m flowwatch rules > /dev/null
