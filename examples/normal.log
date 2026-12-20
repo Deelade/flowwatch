@@ -1,0 +1,18 @@
+#separator \x09
+#set_separator	,
+#empty_field	(empty)
+#unset_field	-
+#path	conn
+#open	2026-12-19-08-00-00
+#fields	ts	uid	id.orig_h	id.orig_p	id.resp_h	id.resp_p	proto	service	duration	orig_bytes	resp_bytes	conn_state	history
+#types	time	string	addr	port	addr	port	enum	string	interval	count	count	string	string
+1734595200.000000	Cn1a2b3c4d5e6	10.0.0.12	51234	93.184.216.34	443	tcp	ssl	2.412	1480	8620	SF	ShADadFf
+1734595201.120000	Cn1a2b3c4d6f	10.0.0.12	51235	10.0.0.5	53	udp	dns	0.021	64	180	SF	Dd
+1734595202.450000	Cn1a2b3c4d70	10.0.0.14	49812	10.0.0.5	53	udp	dns	0.019	70	210	SF	Dd
+1734595203.000000	Cn1a2b3c4e71	10.0.0.14	50022	10.0.0.30	22	tcp	ssh	15.2	4320	12900	SF	ShADadFf
+1734595205.220000	Cn1a2b3c4f72	10.0.0.16	52110	198.51.100.25	443	tcp	ssl	1.874	890	6450	SF	ShADadFf
+1734595206.330000	Cn1a2b3c4a73	10.0.0.16	52111	198.51.100.25	443	tcp	ssl	1.903	912	6702	SF	ShADadFf
+1734595207.440000	Cn1a2b3c4b74	10.0.0.18	53780	203.0.113.9	443	tcp	ssl	0.924	610	4210	SF	ShADadFf
+1734595210.000000	Cn1a2b3c4d76	10.0.0.12	51240	93.184.216.34	443	tcp	ssl	1.003	760	5120	SF	ShADadFf
+1734595211.250000	Cn1a2b3c4e77	10.0.0.19	54001	198.51.100.25	443	tcp	ssl	1.150	702	4900	SF	ShADadFf
+1734595212.000000	Cn1a2b3c4f78	10.0.0.19	54002	10.0.0.30	22	tcp	ssh	8.4	2100	9840	SF	ShADadFf
